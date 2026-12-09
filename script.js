@@ -4,6 +4,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   const regionButtons = document.querySelectorAll(".region-tab");
   const reportTitle = document.querySelector(".report-title");
   const exportCsvBtn = document.getElementById("exportCsvBtn");
+  const resultsFinalText = document.getElementById("resultsFinalText");
+  const resultsUpdatedText = document.getElementById("resultsUpdatedText");
+  const monthStatusDataNodes = document.querySelectorAll("#monthStatusData [data-month]");
 
   if (!tableBody) {
     return;
@@ -12,7 +15,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   const monthFiles = {
     "August 2026": "./August-data.json",
     "September 2026": "./September-data.json",
-    "October 2026": "./october-ranking.json"
+    "October 2026": "./october-ranking.json",
+    "November 2026": "./november.json"
   };
 
   const tier2Names = [
@@ -73,6 +77,31 @@ document.addEventListener("DOMContentLoaded", async () => {
   let activeRegion = null;
   let activeMonth = "October 2026";
 
+  const monthStatusData = Array.from(monthStatusDataNodes).reduce((acc, node) => {
+    const month = node.dataset.month;
+    if (!month) {
+      return acc;
+    }
+
+    acc[month] = {
+      status: node.dataset.status || "Final",
+      updated: node.dataset.updated || "-"
+    };
+    return acc;
+  }, {});
+
+  const updateResultsStatusCard = (selectedMonth) => {
+    const details = monthStatusData[selectedMonth] || { status: "Final", updated: "-" };
+
+    if (resultsFinalText) {
+      resultsFinalText.textContent = details.status;
+    }
+
+    if (resultsUpdatedText) {
+      resultsUpdatedText.textContent = details.updated;
+    }
+  };
+
   const setMonthButtonState = (selectedMonth) => {
     monthButtons.forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.month === selectedMonth);
@@ -81,6 +110,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (reportTitle) {
       reportTitle.textContent = `${selectedMonth} Stack Ranking`;
     }
+
+    updateResultsStatusCard(selectedMonth);
   };
 
   const loadMonthData = async (selectedMonth) => {
