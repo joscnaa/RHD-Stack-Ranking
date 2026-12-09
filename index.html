@@ -11,6 +11,16 @@
       <div class="topbar">
         <div class="top-actions">
           <button id="exportCsvBtn" class="export-btn" type="button">Export CSV</button>
+          <div class="results-status-card" id="resultsStatusCard">
+            <div class="status-row">
+              <span class="status-label">Results:</span>
+              <span class="status-value" id="resultsFinalText">Final</span>
+            </div>
+            <div class="status-row">
+              <span class="status-label">Last updated:</span>
+              <span class="status-value" id="resultsUpdatedText">October 31, 2026</span>
+            </div>
+          </div>
         </div>
 
         <div class="title-wrap">
@@ -21,6 +31,15 @@
           <button class="month-pill" data-month="August 2026">August 2026</button>
           <button class="month-pill" data-month="September 2026">September 2026</button>
           <button class="month-pill active" data-month="October 2026">October 2026</button>
+          <button class="month-pill" data-month="November 2026">November 2026</button>
+        </div>
+
+        <!-- Edit data-status and data-updated below for each month as needed -->
+        <div id="monthStatusData" class="month-status-data" hidden>
+          <div data-month="August 2026" data-status="Final" data-updated="September 9, 2026"></div>
+          <div data-month="September 2026" data-status="Final" data-updated="October 10, 2026"></div>
+          <div data-month="October 2026" data-status="Final" data-updated="November 10, 2026"></div>
+          <div data-month="November 2026" data-status="Final" data-updated="December 9, 2026"></div>
         </div>
       </div>
 
