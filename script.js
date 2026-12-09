@@ -377,12 +377,21 @@ function getMetricClass(metric, value) {
     return "cell-red";
   }
 
-  if (metric === "logging" || metric === "attendance" || metric === "adherence") {
+  if (metric === "logging" || metric === "attendance") {
     const numeric = Number(value) * 100;
     if (numeric >= 99) return "cell-green";
     if (numeric >= 97) return "cell-blue";
     if (numeric >= 95) return "cell-yellow";
     if (numeric >= 90) return "cell-orange";
+    return "cell-red";
+  }
+
+   if (metric === "adherence") {
+    const numeric = Number(value) * 100;
+    if (numeric >= 99) return "cell-green";
+    if (numeric >= 97) return "cell-blue";
+    if (numeric >= 95) return "cell-yellow";
+    if (numeric >= 93) return "cell-orange";
     return "cell-red";
   }
 
