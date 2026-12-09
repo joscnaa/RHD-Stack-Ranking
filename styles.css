@@ -94,19 +94,21 @@ body {
 }
 
 .topbar {
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
+  column-gap: 16px;
+  row-gap: 10px;
   width: 100%;
-  position: relative;
   padding: 8px 0 16px;
 }
 
 .top-actions {
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  justify-self: start;
 }
 
 .export-btn {
@@ -126,11 +128,42 @@ body {
   border-color: #166ea8;
 }
 
+.results-status-card {
+  background: #ffffff;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  min-width: 190px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.status-row {
+  display: flex;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.status-row + .status-row {
+  margin-top: 4px;
+}
+
+.status-label {
+  color: #5a5a5a;
+  font-weight: 600;
+}
+
+.status-value {
+  color: #222;
+  font-weight: 600;
+}
+
 .title-wrap {
   display: flex;
   justify-content: center;
   align-items: center;
   width: 100%;
+  min-width: 0;
 }
 
 .report-title {
@@ -143,22 +176,23 @@ body {
 }
 
 .month-pills {
-  position: absolute;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 10px;
+  justify-self: end;
+  max-width: min(52vw, 760px);
 }
 
 .month-pill {
   background: #f2f2f2;
   border: 1px solid #c9c9c9;
   color: #3b3b3b;
-  min-width: 120px;
+  min-width: 110px;
   padding: 8px 14px;
   border-radius: 6px;
   font-size: 14px;
+  white-space: nowrap;
   cursor: pointer;
   transition: 0.2s ease;
 }
@@ -443,9 +477,9 @@ body {
   }
 
   .topbar {
-    flex-direction: column;
+    grid-template-columns: 1fr;
     gap: 14px;
-    align-items: flex-start;
+    align-items: start;
   }
 
   .title-wrap {
@@ -453,20 +487,24 @@ body {
   }
 
   .month-pills {
-    position: static;
-    transform: none;
     width: 100%;
     flex-wrap: wrap;
+    justify-self: start;
+    justify-content: flex-start;
+    max-width: 100%;
   }
 
   .top-actions {
-    position: static;
-    transform: none;
     width: 100%;
   }
 
   .export-btn {
     width: 100%;
+  }
+
+  .results-status-card {
+    width: 100%;
+    min-width: 0;
   }
 
   .report-helper {
